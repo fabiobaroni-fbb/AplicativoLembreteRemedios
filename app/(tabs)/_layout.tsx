@@ -1,45 +1,52 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-import { Platform } from 'react-native';
+import { Stack, Link } from "expo-router";
+import React from "react";
+import { Text } from "react-native";
 
-import { HapticTab } from '@/components/HapticTab';
-import { IconSymbol } from '@/components/ui/IconSymbol';
-import TabBarBackground from '@/components/ui/TabBarBackground';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function Layout() {
   return (
-    <Tabs
+    <Stack
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-        tabBarBackground: TabBarBackground,
-        tabBarStyle: Platform.select({
-          ios: {
-            // Use a transparent background on iOS to show the blur effect
-            position: 'absolute',
-          },
-          default: {},
-        }),
-      }}>
-      <Tabs.Screen
+        headerStyle: { backgroundColor: "#2A7C2A" },
+        headerTintColor: "#fff",
+        headerTitleStyle: { fontWeight: "bold" },
+      }}
+    >
+      {/* Tela Inicial */}
+      <Stack.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Meus Medicamentos",
+          headerRight: () => (
+            <Link href="/user" style={{ marginRight: 16 }}>
+              <Text style={{ color: "#fff", fontSize: 24 }}>👤</Text>
+            </Link>
+          ),
         }}
       />
-      <Tabs.Screen
-        name="explore"
+
+      {/* Tela de Adicionar Remédio */}
+      <Stack.Screen
+        name="add"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Adicionar Remédio",
         }}
       />
-    </Tabs>
+
+      {/* Tela de Editar Remédio */}
+      <Stack.Screen
+        name="edit"
+        options={{
+          title: "Editar Remédio",
+        }}
+      />
+
+      {/* Tela de Usuário */}
+      <Stack.Screen
+        name="user"
+        options={{
+          title: "Informações do Usuário",
+        }}
+      />
+    </Stack>
   );
 }
